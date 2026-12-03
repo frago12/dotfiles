@@ -79,6 +79,24 @@ done
 mkdir -p "$HOME/.codex"
 ln -sfn "$HOME/.agents/AGENTS.md" "$HOME/.codex/AGENTS.md"
 
+# Tools that ship their own installer and updater, so they stay out of the Brewfile.
+# Runs after the symlinks so pnpm's installer finds its block already in zshrc.
+install_with_curl() {
+  local tool=$1 installer_url=$2 installer_shell=$3
+  if command -v "$tool" >/dev/null 2>&1; then
+    echo "$tool is already installed. Skipping.."
+    return
+  fi
+  echo "Installing $tool"
+  curl -fsSL "$installer_url" | "$installer_shell"
+}
+
+export PATH="$HOME/.local/bin:$PATH"
+install_with_curl claude https://claude.ai/install.sh bash
+install_with_curl codex https://chatgpt.com/codex/install.sh sh
+install_with_curl pnpm https://get.pnpm.io/install.sh sh
+install_with_curl leaf https://leaf.dipxsy.app sh
+
 # Install Claude marketplaces
 claude  plugin marketplace add https://github.com/anthropics/claude-plugins-official
 
