@@ -55,6 +55,7 @@ brew "ffmpeg"
 
 # Apps
 cask "1password-cli"
+cask "postman-cli"
 cask "typora"
 
 # Fonts
