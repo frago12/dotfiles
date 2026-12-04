@@ -1,4 +1,5 @@
 tap "buo/cask-upgrade", trusted: true
+tap "docker/tap", trusted: true
 
 ## Terminal experience
 brew "zsh-syntax-highlighting"
@@ -56,6 +57,7 @@ brew "ffmpeg"
 # Apps
 cask "1password-cli"
 cask "postman-cli"
+cask "docker/tap/sbx"
 cask "typora"
 
 # Fonts
