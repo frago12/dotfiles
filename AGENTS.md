@@ -23,7 +23,7 @@ cp install.sh.example install.sh
 # Edit install.sh to set correct paths
 ./install.sh
 
-# Update brew (incl. leftover cleanup), Node LTS, rust, and grok
+# Update brew (incl. leftover cleanup), Node LTS, pnpm (+ globals in pnpm/globals.txt), rust, and grok
 dotup
 
 # Reload shell configuration

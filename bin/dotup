@@ -338,7 +338,7 @@ if uncovered_targets:
     if extra > 0:
         preview += f", and {extra} more"
     sections.append(f"No Homebrew advisory for: {preview}.")
-sections.append("Casks, Node, Rust, and Grok are outside this check.")
+sections.append("Casks, Node, pnpm, Rust, and Grok are outside this check.")
 
 report = "\n".join(sections) + "\n"
 print(report, end="")
@@ -412,6 +412,12 @@ fi
 without_nounset nvm alias default 'lts/*'
 without_nounset nvm use default
 without_nounset npm update -g
+
+if command -v pnpm >/dev/null 2>&1; then
+  step "pnpm"
+  pnpm self-update
+  xargs pnpm add -g < "$DOTFILES/pnpm/globals.txt"
+fi
 
 rustup_bin="$(brew --prefix rustup 2>/dev/null)/bin"
 if [[ -x "$rustup_bin/rustup" ]]; then

@@ -107,6 +107,8 @@ while read -r plugin; do
   codex plugin add "$plugin"
 done < "$dir/codex/plugins.txt"
 
-# skills CLI (https://www.npmjs.com/package/skills). Skills added with
+# Global pnpm packages, kept up to date by dotup. Skills added with
 # `skills add --global` land in agents/skills, so commit them from there.
-npm install -g skills@latest
+export PNPM_HOME="$HOME/Library/pnpm"
+export PATH="$PNPM_HOME:$PATH"
+xargs pnpm add -g < "$dir/pnpm/globals.txt"
