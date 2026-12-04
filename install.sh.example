@@ -80,7 +80,6 @@ mkdir -p "$HOME/.codex"
 ln -sfn "$HOME/.agents/AGENTS.md" "$HOME/.codex/AGENTS.md"
 
 # Tools that ship their own installer and updater, so they stay out of the Brewfile.
-# Runs after the symlinks so pnpm's installer finds its block already in zshrc.
 install_with_curl() {
   local tool=$1 installer_url=$2 installer_shell=$3
   if command -v "$tool" >/dev/null 2>&1; then
@@ -94,7 +93,9 @@ install_with_curl() {
 export PATH="$HOME/.local/bin:$PATH"
 install_with_curl claude https://claude.ai/install.sh bash
 install_with_curl codex https://chatgpt.com/codex/install.sh sh
-install_with_curl pnpm https://get.pnpm.io/install.sh sh
+# zshrc already has pnpm's PATH block. Left alone, the installer rewrites it and
+# replaces the ~/.zshrc symlink with a regular file.
+PNPM_NO_MODIFY_PATH=1 install_with_curl pnpm https://get.pnpm.io/install.sh sh
 install_with_curl leaf https://leaf.dipxsy.app sh
 
 # Install Claude marketplaces
@@ -110,5 +111,5 @@ done < "$dir/codex/plugins.txt"
 # Global pnpm packages, kept up to date by dotup. Skills added with
 # `skills add --global` land in agents/skills, so commit them from there.
 export PNPM_HOME="$HOME/Library/pnpm"
-export PATH="$PNPM_HOME:$PATH"
+export PATH="$PNPM_HOME/bin:$PATH"
 xargs pnpm add -g < "$dir/pnpm/globals.txt"
