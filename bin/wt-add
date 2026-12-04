@@ -1,0 +1,51 @@
+#!/usr/bin/env zsh
+# Create a worktree for a branch in ~/dev/worktrees, copy over the gitignored
+# files listed in .worktreeinclude (default: .env*) and install dependencies.
+# Prints the worktree path on stdout; everything else goes to stderr.
+set -euo pipefail
+
+main() {
+  local branch="${1:-}" base="${2:-HEAD}"
+  if [[ -z "$branch" ]]; then
+    print -u2 "usage: wt-add <branch> [base]"
+    return 1
+  fi
+
+  local main_checkout
+  main_checkout="$(git worktree list --porcelain | sed -n '1s/^worktree //p')"
+  local worktree="$HOME/dev/worktrees/${main_checkout:t}-${branch//\//-}"
+
+  if git show-ref --quiet "refs/heads/$branch" "refs/remotes/origin/$branch"; then
+    git worktree add "$worktree" "$branch" >&2
+  else
+    git worktree add -b "$branch" "$worktree" "$base" >&2
+  fi
+
+  copy_ignored_files "$main_checkout" "$worktree"
+
+  if [[ -f "$worktree/pnpm-lock.yaml" ]]; then
+    pnpm --dir "$worktree" install >&2
+  fi
+
+  print -r -- "$worktree"
+}
+
+copy_ignored_files() {
+  local main_checkout="$1" worktree="$2" file
+  local -a include_patterns=(--exclude='.env*')
+  if [[ -f "$main_checkout/.worktreeinclude" ]]; then
+    include_patterns=(--exclude-from="$main_checkout/.worktreeinclude")
+  fi
+
+  # --directory collapses ignored directories into one entry, so intersecting
+  # with it skips matches inside node_modules and build output.
+  local -a included=(${(0)"$(git -C "$main_checkout" ls-files -z --others --ignored $include_patterns)"})
+  local -a ignored=(${(0)"$(git -C "$main_checkout" ls-files -z --others --ignored --exclude-standard --directory)"})
+
+  for file in ${included:*ignored}; do
+    mkdir -p "$worktree/${file:h}"
+    cp "$main_checkout/$file" "$worktree/$file"
+  done
+}
+
+main "$@"

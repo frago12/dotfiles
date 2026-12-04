@@ -73,7 +73,7 @@ When creating components in the Frontend, always follow the following rules:
 
 ## Git worktrees
 
-- Always create git worktrees in `~/dev/worktrees/<name>`, never inside the repository. If the folder doesn't exist, create it.
+- Always create git worktrees with `wt-add <branch> [base]`, never with `git worktree add`. It creates the worktree in `~/dev/worktrees/`, copies the gitignored env files, runs `pnpm install` and prints the worktree path.
 
 ## Pull request
 
