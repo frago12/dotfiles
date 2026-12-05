@@ -4,7 +4,6 @@ secrets.d/
 
 claude/*
 !claude/CLAUDE.md
-!claude/settings.json
 
 # Installed and updated by the Rex app
 agents/skills/rex/

@@ -11,7 +11,7 @@ This is a personal dotfiles repository for macOS development environment setup. 
 - **Terminal Theming**: `config/starship.toml` for shell prompt, terminal color schemes
 - **Agent Instructions**: `agents/AGENTS.md` holds the global instructions for every agent, symlinked as `~/.claude/CLAUDE.md` (via `claude/CLAUDE.md`) and `~/.codex/AGENTS.md` (by `install.sh`)
 - **Agent Skills**: `agents/skills/` holds every skill (own and third-party), symlinked to `~/.agents` and linked into Claude Code by `install.sh`
-- **Agent Plugins**: `claude/settings.json` (`enabledPlugins`) for Claude Code, `codex/plugins.txt` for Codex
+- **Agent Plugins**: `codex/plugins.txt` for Codex; Claude Code settings (`claude/settings.json`) are local and gitignored
 - **Installation Script**: `install.sh` for symlinking dotfiles
 
 ## Common Commands
