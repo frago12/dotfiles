@@ -36,6 +36,16 @@
       "skillFolderHash": "5cca2c41be4f7a85c3d8ff95e9bd42de9486745e",
       "installedAt": "2026-08-30T07:03:12.768Z",
       "updatedAt": "2026-08-30T07:03:12.768Z"
+    },
+    "security-audit": {
+      "source": "cloudflare/security-audit-skill",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cloudflare/security-audit-skill.git",
+      "commit": "c1c8a8c1471069fb0e188eeaff69b8e8db6564a8",
+      "skillPath": "skills/security-audit/SKILL.md",
+      "skillFolderHash": "ccbc33ed119b28c3ef7b44a7e2081ab191ad63af",
+      "installedAt": "2026-12-07T23:53:16.621Z",
+      "updatedAt": "2026-12-07T23:53:16.621Z"
     }
   },
   "dismissed": {
