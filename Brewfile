@@ -36,6 +36,9 @@ brew "zlib"
 # Ruby
 brew "ruby"
 
+# Swift
+brew "swiftlint"
+
 # More nice-to-haves and various development libraries
 brew "autojump"
 brew "httpie"
