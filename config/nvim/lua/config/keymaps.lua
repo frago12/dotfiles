@@ -14,27 +14,24 @@ map("n", "<leader>o", function()
   end
 end, { desc = "Explorer focus" })
 
--- VS Code for Mac shortcuts, as aliases of the keys that already do the job.
--- Rex keeps some of these Cmd keys for itself: config/rex/init.lua hands them
--- over while Neovim is in the foreground.
+-- VS Code shortcuts, as aliases of the keys that already do the job.
+-- <C-w> is left alone: it is Vim's window prefix and LazyVim's splits rely on it.
 local vscode_shortcuts = {
-  { "<D-s>", "<C-s>", "Save file" },
-  { "<D-p>", "<leader><space>", "Find files" },
-  { "<D-S-p>", "<leader>sC", "Command palette" },
-  { "<D-f>", "/", "Search in file" },
-  { "<D-S-f>", "<leader>/", "Search in files" },
-  { "<D-b>", "<leader>e", "Toggle explorer" },
-  { "<D-S-e>", "<leader>o", "Focus explorer" },
-  { "<D-S-o>", "<leader>ss", "Go to symbol" },
-  { "<D-w>", "<leader>bd", "Close buffer" },
-  { "<D-.>", "<leader>ca", "Code action" },
+  { "<C-p>", "<leader><space>", "Find files" },
+  { "<C-S-p>", "<leader>sC", "Command palette" },
+  { "<C-f>", "/", "Search in file" },
+  { "<C-S-f>", "<leader>/", "Search in files" },
+  { "<C-b>", "<leader>e", "Toggle explorer" },
+  { "<C-S-e>", "<leader>o", "Focus explorer" },
+  { "<C-S-o>", "<leader>ss", "Go to symbol" },
+  { "<C-.>", "<leader>ca", "Code action" },
   { "<F2>", "<leader>cr", "Rename symbol" },
   { "<F12>", "gd", "Go to definition" },
   { "<S-F12>", "gr", "Go to references" },
-  { "<D-/>", "gcc", "Toggle comment" },
-  { "<D-z>", "u", "Undo" },
-  { "<D-S-z>", "<C-r>", "Redo" },
-  { "<D-a>", "ggVG", "Select all" },
+  { "<C-/>", "gcc", "Toggle comment" },
+  { "<C-z>", "u", "Undo" },
+  { "<C-S-z>", "<C-r>", "Redo" },
+  { "<C-a>", "ggVG", "Select all" },
 }
 
 for _, shortcut in ipairs(vscode_shortcuts) do
@@ -43,13 +40,13 @@ for _, shortcut in ipairs(vscode_shortcuts) do
   map("i", vscode_keys, "<esc>" .. nvim_keys, { remap = true, desc = desc })
 end
 
-map("x", "<D-/>", "gc", { remap = true, desc = "Toggle comment" })
-map("x", "<D-c>", '"+y', { desc = "Copy" })
-map("x", "<D-x>", '"+d', { desc = "Cut" })
+map("x", "<C-/>", "gc", { remap = true, desc = "Toggle comment" })
+map("x", "<C-c>", '"+y', { desc = "Copy" })
+map("x", "<C-x>", '"+d', { desc = "Cut" })
 
 map({ "n", "i", "x" }, "<M-Down>", "<M-j>", { remap = true, desc = "Move line down" })
 map({ "n", "i", "x" }, "<M-Up>", "<M-k>", { remap = true, desc = "Move line up" })
 map({ "n", "i" }, "<M-S-Down>", "<cmd>copy .<cr>", { desc = "Copy line down" })
 map({ "n", "i" }, "<M-S-Up>", "<cmd>copy -1<cr>", { desc = "Copy line up" })
 
-map({ "n", "t" }, "<C-`>", "<C-/>", { remap = true, desc = "Toggle terminal" })
+map({ "n", "t" }, "<C-`>", "<C-_>", { remap = true, desc = "Toggle terminal" })

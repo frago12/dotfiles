@@ -57,7 +57,6 @@ done
 # Symlink ~/.config apps (nvim, etc.)
 mkdir -p ~/.config
 ln -sfn "$dir/config/nvim" ~/.config/nvim
-ln -sfn "$dir/config/rex" ~/.config/rex
 ln -sfn "$dir/config/starship.toml" ~/.config/starship.toml
 
 # Skills live in agents/skills, linked to ~/.agents above. Codex and other
