@@ -50,3 +50,38 @@ map({ "n", "i" }, "<M-S-Down>", "<cmd>copy .<cr>", { desc = "Copy line down" })
 map({ "n", "i" }, "<M-S-Up>", "<cmd>copy -1<cr>", { desc = "Copy line up" })
 
 map({ "n", "t" }, "<C-`>", "<C-_>", { remap = true, desc = "Toggle terminal" })
+
+-- Ctrl+1..9 focus the nth editor pane from the left, like VS Code's editor
+-- groups. A number past the last pane opens a new one on the right.
+local function editor_panes()
+  local panes = vim.tbl_filter(function(window)
+    local is_floating = vim.api.nvim_win_get_config(window).relative ~= ""
+    local holds_a_file = vim.bo[vim.api.nvim_win_get_buf(window)].buftype == ""
+    return holds_a_file and not is_floating
+  end, vim.api.nvim_tabpage_list_wins(0))
+
+  table.sort(panes, function(left_pane, right_pane)
+    return vim.api.nvim_win_get_position(left_pane)[2] < vim.api.nvim_win_get_position(right_pane)[2]
+  end)
+  return panes
+end
+
+local function focus_editor_pane(pane_number)
+  local panes = editor_panes()
+  if #panes == 0 then
+    return
+  end
+
+  if panes[pane_number] then
+    vim.api.nvim_set_current_win(panes[pane_number])
+  else
+    vim.api.nvim_set_current_win(panes[#panes])
+    vim.cmd.vsplit()
+  end
+end
+
+for pane_number = 1, 9 do
+  map({ "n", "i" }, "<C-" .. pane_number .. ">", function()
+    focus_editor_pane(pane_number)
+  end, { desc = "Focus editor pane " .. pane_number })
+end
