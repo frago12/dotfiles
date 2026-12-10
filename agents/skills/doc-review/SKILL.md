@@ -3,9 +3,10 @@ name: doc-review
 description: >
   Reviews a technical spec, README, guide, architecture design, or product
   requirements doc and rewrites the weak passages. Use only when the user
-  explicitly invokes /doc-review. Do not invoke for any other writing,
-  editing, or review request.
-when-to-use: Only the explicit command /doc-review.
+  explicitly asks for doc-review by name (/doc-review, $doc-review or
+  "use doc-review"). Do not invoke for any other writing, editing, or
+  review request.
+when-to-use: Only when the user explicitly asks for doc-review by name.
 argument-hint: "[path or pasted document]"
 user-invocable: true
 disable-model-invocation: true
@@ -13,9 +14,9 @@ disable-model-invocation: true
 
 # Doc Review
 
-The user invoked `/doc-review`. Review the document they named or pasted. If they named none, ask which document to review and stop.
+The user asked for doc-review. Review the document they named or pasted. If they named none, ask which document to review and stop.
 
-The argument after `/doc-review` is a file path, several paths, or the document itself. Read every named file before commenting.
+What follows the skill name is a file path, several paths, or the document itself. Read every named file before commenting.
 
 Rewrite the document so it hooks the reader, makes the stakes concrete, and ends with a takeaway they can act on. A scorecard without rewritten prose is not the deliverable.
 
