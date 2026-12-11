@@ -1,14 +1,17 @@
 <!-- Update your title to prefix with your ticket number -->
 
 ## What
+
 <!-- Describe your changes here -->
 
 <!-- If you are making a front-end change, please include a screen recording and post it in #feature-recordings -->
 
 ## Why
+
 <!-- Describe the motivations behind this change if they are a subset of your ticket -->
 
 ## Test Plan
+
 <!-- Describe the steps you have taken or will take to validate your change. -->
 
 <!-- If you are making a front-end change, specify which browser/device/OS you used to test your changes -->
@@ -24,7 +27,7 @@ Check the Google Chrome version with chrome://version
 ℹ️: ~70% of SNAP recipients have an Android device
 -->
 
-<!--- 
+<!---
 ⚠️ Warning about WebViews
 
 Front-end changes may break in Android WebViews or iOS WKWebViews
@@ -32,4 +35,5 @@ Front-end changes may break in Android WebViews or iOS WKWebViews
 -->
 
 ## How
+
 <!-- Describe the rollout plan if it includes multiple PRs/Repos or requires extra steps beyond rolling back the Service -->

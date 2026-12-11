@@ -1,0 +1,6 @@
+# Third-party skills, overwritten on update (see agents/.skill-lock.json)
+agents/skills/find-skills/
+agents/skills/install-anti-slop/
+agents/skills/mobile-ios-design/
+agents/skills/security-audit/
+agents/skills/ui-ux-pro-max/

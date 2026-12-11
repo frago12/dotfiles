@@ -17,6 +17,7 @@ This is a personal dotfiles repository for macOS development environment setup. 
 ## Common Commands
 
 ### Setup and Installation
+
 ```bash
 # Initial setup (copy and customize install script)
 cp install.sh.example install.sh
@@ -31,6 +32,7 @@ reload
 ```
 
 ### Development Environment
+
 ```bash
 # Common aliases available:
 ll                 # List files with details
@@ -41,18 +43,22 @@ flushdns          # Flush DNS cache
 ## Architecture
 
 ### Modular Shell Configuration
+
 The `zshrc` file sources all `.bash` files from `zshrc.d/` directory, providing modular configuration for:
+
 - Language-specific setups (Node.js, Python, Ruby)
 - Tool configurations (Git, PostgreSQL, SSH)
 - Aliases and autocompletions
 
 ### Environment Management
+
 - **Python**: pyenv for version management
 - **Node.js**: nvm with the current Node LTS as default
 - **Ruby**: rbenv for version management
 - **Terminal**: Starship prompt with custom configuration
 
 ### Package Management Strategy
+
 - **Homebrew**: Primary package manager with comprehensive Brewfile
 
 ## Key Configuration Files
