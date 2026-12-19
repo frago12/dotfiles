@@ -360,6 +360,16 @@ for line in sys.stdin:
 ' "$key"
 }
 
+# A bottle rebuilt against a new dependency keeps its version, so `brew upgrade`
+# skips it after `brew bundle cleanup` removed the dependency it was built with.
+reinstall_formulae_missing_dependencies() {
+  local -a stale_formulae=()
+  mapfile -t stale_formulae < <(brew missing 2>/dev/null | cut -d: -f1)
+  if (("${#stale_formulae[@]}")); then
+    brew reinstall "${stale_formulae[@]}"
+  fi
+}
+
 if [[ "${BASH_SOURCE[0]}" != "$0" ]]; then
   return 0
 fi
@@ -391,6 +401,7 @@ if [[ -f "$DOTFILES/Brewfile" ]]; then
 fi
 brew upgrade --cask
 brew upgrade --formula
+reinstall_formulae_missing_dependencies
 brew autoremove
 brew cleanup --prune=30
 rm -f "$HOME"/.zcompdump*
